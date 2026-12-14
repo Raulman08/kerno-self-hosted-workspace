@@ -6,6 +6,13 @@ Self-hosted workspace in the spirit of Notion: block-based documents, relational
 
 [Versión en español](README.es.md)
 
+![Kerno block editor with columns, callouts, tables and to-dos](docs/screenshots/editor.png)
+
+| | |
+|---|---|
+| ![Database board view grouped by status](docs/screenshots/database-board.png) | ![Database calendar view](docs/screenshots/database-calendar.png) |
+| ![Database table view](docs/screenshots/database-table.png) | ![Mobile layout](docs/screenshots/mobile.png) |
+
 ## Features
 
 - **Block editor**: text, headings, to-dos, toggles, callouts, quotes, code with syntax highlighting (highlight.js), math (KaTeX), tables, columns, images and files, embeds (YouTube, Vimeo, Figma, Loom, Spotify, Google Maps/Docs/Drive, CodePen, GitHub gists...), link previews, slash menu, drag and drop, Markdown shortcuts, page icons and covers, 30+ self-hosted fonts.
@@ -26,8 +33,8 @@ Self-hosted workspace in the spirit of Notion: block-based documents, relational
 Requirements: Docker with Compose v2.
 
 ```bash
-git clone https://github.com/Raulman08/kerno.git
-cd kerno
+git clone https://github.com/Raulman08/kerno-self-hosted-workspace.git
+cd kerno-self-hosted-workspace
 cp .env.example .env
 # Edit .env: set PGPASSWORD and SESSION_SECRET at least, e.g.
 #   PGPASSWORD=$(openssl rand -hex 24)   SESSION_SECRET=$(openssl rand -hex 32)

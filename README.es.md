@@ -4,6 +4,13 @@ Espacio de trabajo autoalojado al estilo de Notion: documentos por bloques, base
 
 La documentación completa está en inglés: [README.md](README.md).
 
+![Editor de bloques de Kerno con columnas, avisos, tablas y tareas](docs/screenshots/editor.png)
+
+| | |
+|---|---|
+| ![Vista de tablero de una base de datos agrupada por estado](docs/screenshots/database-board.png) | ![Vista de calendario de una base de datos](docs/screenshots/database-calendar.png) |
+| ![Vista de tabla de una base de datos](docs/screenshots/database-table.png) | ![Diseño móvil](docs/screenshots/mobile.png) |
+
 ## Características
 
 - Editor de bloques: texto, títulos, tareas, desplegables, avisos, código con resaltado, fórmulas (KaTeX), tablas, columnas, imágenes y archivos, incrustaciones (YouTube, Figma, Google Maps/Docs...), menú `/`, arrastrar y soltar, atajos Markdown y más de 30 fuentes propias.
@@ -17,8 +24,8 @@ La documentación completa está en inglés: [README.md](README.md).
 ## Instalación rápida (Docker)
 
 ```bash
-git clone https://github.com/Raulman08/kerno.git
-cd kerno
+git clone https://github.com/Raulman08/kerno-self-hosted-workspace.git
+cd kerno-self-hosted-workspace
 cp .env.example .env     # pon al menos PGPASSWORD y SESSION_SECRET (openssl rand -hex 32)
 docker compose up -d --build
 ```
