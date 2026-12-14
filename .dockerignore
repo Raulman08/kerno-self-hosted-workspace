@@ -1,0 +1,10 @@
+**/node_modules
+.env
+.env.*
+*.md
+.git
+backups
+data
+*.dump
+**/*.bak-*
+docker-compose*.yml

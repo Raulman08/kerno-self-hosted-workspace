@@ -1,0 +1,23 @@
+# dependencies
+node_modules/
+
+# local configuration and secrets
+.env
+.env.*
+!.env.example
+docker-compose.override.yml
+
+# local data, database dumps and backups
+data/
+backups/
+*.dump
+*.sql.gz
+*.tgz
+
+# editor / OS / leftovers
+.DS_Store
+*.log
+*.bak
+*.bak-*
+*.orig
+coverage/

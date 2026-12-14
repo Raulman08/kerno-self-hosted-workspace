@@ -1,0 +1,10 @@
+'use strict';
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+process.env.SESSION_SECRET = 'x'.repeat(40);
+const S = require('../server/lib/secrets');
+test('cifra y descifra', () => assert.equal(S.decrypt(S.encrypt('1//refresh-token')), '1//refresh-token'));
+test('no deja el texto en claro y es aleatorio', () => { const a = S.encrypt('abc'), b = S.encrypt('abc'); assert.notEqual(a, b); assert.ok(!a.includes('abc')); });
+test('manipulado → error', () => { const e = S.encrypt('abc').split(':'); e[3] = Buffer.from('zzz').toString('base64url'); assert.throws(() => S.decrypt(e.join(':'))); });
+test('clave distinta → error', () => { const e = S.encrypt('abc'); process.env.GCAL_TOKEN_KEY = 'y'.repeat(40); try { assert.throws(() => S.decrypt(e)); } finally { delete process.env.GCAL_TOKEN_KEY; } });
+test('null se conserva', () => { assert.equal(S.encrypt(null), null); assert.equal(S.decrypt(null), null); });

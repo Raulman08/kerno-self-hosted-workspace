@@ -1,0 +1,46 @@
+# Kerno: PostgreSQL + Node.js app. Configuration lives in .env (copy .env.example).
+# Local customisations (container names, extra networks, existing volumes...) go in
+# docker-compose.override.yml, which Compose merges automatically and git ignores.
+name: kerno
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${PGUSER:-kerno}
+      POSTGRES_PASSWORD: ${PGPASSWORD:?Set PGPASSWORD in .env}
+      POSTGRES_DB: ${PGDATABASE:-kerno}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    # No published ports: the database is only reachable from the app container.
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file: .env
+    environment:
+      PGHOST: db
+      PORT: "3000"
+      UPLOAD_DIR: /data/uploads
+      # Time zone for dates with a time (they are stored as "wall clock" time in this zone).
+      TZ: ${KERNO_TZ:-Europe/Madrid}
+      KERNO_TZ: ${KERNO_TZ:-Europe/Madrid}
+    volumes:
+      - uploads:/data/uploads
+    # Only reachable from this machine by default. Set KERNO_BIND in .env to a VPN address
+    # or 0.0.0.0 (LAN) if you need it. For the internet, put a TLS reverse proxy in front.
+    ports:
+      - "${KERNO_BIND:-127.0.0.1}:${APP_PORT:-8095}:3000"
+
+volumes:
+  pgdata:
+  uploads:
